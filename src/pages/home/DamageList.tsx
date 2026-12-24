@@ -13,10 +13,11 @@ export function DamageList({ id, isRight = true }: Props) {
 
   return (
     <AnimatePresence>
-      {damages[id] > 0 && (
+      {(damages[id] || []).map(({id: damageId, amount}, index)=>(
         <motion.div
+        key={damageId}
           initial={{ rotate: 0, y: 0, opacity: 1 }}
-          animate={{ rotate: 15, y: 50, opacity: 0 }}
+          animate={{ rotate: 15, y: 50+index*40, opacity: 0 }}
           transition={{ duration: 1 }}
           exit={{ opacity: 0 }}
           className={cn(
@@ -24,9 +25,9 @@ export function DamageList({ id, isRight = true }: Props) {
             isRight ? "-right-[60%]" : "-left-[56%]",
           )}
         >
-          -{damages[id]}
+          -{amount}
         </motion.div>
-      )}
+      ))}
     </AnimatePresence>
   );
 }
