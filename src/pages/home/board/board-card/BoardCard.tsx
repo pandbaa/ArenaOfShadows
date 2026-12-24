@@ -1,4 +1,4 @@
-import { motion, useIsPresent, useReducedMotion } from "framer-motion";
+import { motion, useIsPresent } from "framer-motion";
 import cn from "clsx";
 import { useEnemyTarget } from "./useEnemyTarget";
 import { useSelectAttacker } from "../../../../store/game/select-attacker";

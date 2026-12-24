@@ -29,6 +29,7 @@ export function initializeSocket(
       connectionStatus: "connected",
       error: null,
     });
+    void get().resumeSession();
   });
 
   socket.on("disconnect", () => {
