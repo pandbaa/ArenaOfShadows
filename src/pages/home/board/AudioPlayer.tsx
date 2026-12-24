@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Button } from "../../../components/ui/button/Button";
-import { Pause, Play } from "lucide-react";
+import { VolumeOff, Volume2 } from "lucide-react";
 
 export function AudioPlayer() {
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -24,7 +24,7 @@ export function AudioPlayer() {
         <source src="../../../../img/music.mp3" type="audio/mp3"/>
         Ваш браузер не поддерживает аудио.
       </audio>
-      {isPlaying ? <Pause /> : <Play />}
+      {isPlaying ? <Volume2 /> : <VolumeOff />}
     </Button>
   );
 }
