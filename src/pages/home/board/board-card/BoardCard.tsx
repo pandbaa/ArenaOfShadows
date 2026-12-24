@@ -5,7 +5,9 @@ import { useSelectAttacker } from "../../../../store/game/select-attacker";
 import { DamageList } from "../../DamageList";
 import type { ClientCard } from "../../../../../shared/protocol";
 import { useMultiplayerStore } from "../../../../store/multiplayer/multiplayer.store";
-import {CardMark} from '../../CardMark'
+//import {CardMark} from '../../CardMark'
+import { CardMarkList } from '../../CardMarkList'
+
 interface Props {
   card: ClientCard;
   isPlayer: boolean;
@@ -31,6 +33,8 @@ export function BoardCard({ card, isPlayer }: Props) {
   };
 
   const isPlayerSelectAttacker = isPlayer && cardAttackerId === card.id;
+  const markCount = Math.max(0, card.maxHealth - card.health);
+
   return (
     <motion.button
       className={cn("h-34 w-24 shrink-0 shadow-2xl mx-1 relative", {
@@ -54,7 +58,7 @@ export function BoardCard({ card, isPlayer }: Props) {
       onClick={() => handleClick(card.id)}
     >
       <img src={card.imageUrl} alt={card.name} />
-      <CardMark isVisible={true} />
+      <CardMarkList cardId={card.id} count={markCount}/>
       <DamageList id={card.id} isRight />
     </motion.button>
   );
