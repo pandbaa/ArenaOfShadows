@@ -9,10 +9,12 @@ lerna-debug.log*
 
 node_modules
 dist
+dist-server
 dist-ssr
 *.local
 
 # Editor directories and files
+todo.txt
 .vscode/*
 !.vscode/extensions.json
 .idea
