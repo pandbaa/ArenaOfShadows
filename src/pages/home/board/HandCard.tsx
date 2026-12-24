@@ -63,7 +63,7 @@ export function HandCard({
         <div className="absolute w-full top-0 left-0 h-full bg-black/60 z-[1]" />
       )}
       <img
-        src={isHided ? "../../../../img/Cards/cardback.png" : `${import.meta.env.BASE_URL}${card?.imageUrl}`}
+        src={isHided ? `${import.meta.env.BASE_URL}img/Cards/cardback.png` : `${import.meta.env.BASE_URL}${card?.imageUrl}`}
         alt={isHided ? "HiddenCard" : card?.name}
       />
     </motion.button>
