@@ -4,8 +4,9 @@ import type {
   ServerToClientEvents,
 } from "../../shared/protocol";
 
-const serverUrl =
-  import.meta.env.VITE_SERVER_URL ?? "http://localhost:3000";
+/* const serverUrl =
+  import.meta.env.VITE_SERVER_URL ?? "https://stone-2m6x.onrender.com"; */
+const serverUrl = "https://stone-2m6x.onrender.com"
 
 export const socket: Socket<
   ServerToClientEvents,
