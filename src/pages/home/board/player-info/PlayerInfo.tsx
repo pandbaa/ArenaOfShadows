@@ -41,7 +41,7 @@ export function PlayerInfo({ player, typePlayer }: Props) {
         width={150}
         className="drop-shadow-[0_0_20px_rgba(255,255,255,0.8)]"
         src={
-          isFirstPlayerCharacter ? "../../../../../img/Heroes/Player.png" : "../../../../../img/Heroes/Opponent.png"
+          isFirstPlayerCharacter ? `${import.meta.env.BASE_URL}img/Heroes/Player.png` : `${import.meta.env.BASE_URL}img/Heroes/Opponent.png`
         }
         alt={typePlayer}
       />
