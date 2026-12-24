@@ -2,7 +2,7 @@ import type { StoreApi } from "zustand";
 import { socket } from "../../socket/socket";
 import type { MultiplayerStore } from "./multiplayer.types";
 import { useNotificationStore } from "../notification/notification.store";
-import { useMultiplayerStore } from "./multiplayer.store";
+//import { useMultiplayerStore } from "./multiplayer.store";
 import { useDamageStore } from "../damage/damage.store";
 
 type SetMultiplayerState = StoreApi<MultiplayerStore>["setState"];
@@ -77,10 +77,10 @@ export function initializeSocket(
         isWinner ? "Ты выиграл!" : "Ты проиграл",
         isWinner ? "win" : "lose",
       );
-    const finishedRoomCode = game.roomCode;
+    //const finishedRoomCode = game.roomCode;
 
     window.setTimeout(() => {
-      const currentGame = get().game;
+      //const currentGame = get().game;
 
       // Защита от старого таймера:
       // не выходим, если пользователь уже оказался в другой игре.
