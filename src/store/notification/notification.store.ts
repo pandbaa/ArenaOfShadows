@@ -5,7 +5,7 @@ type TypeNotification = "win" | "lose" | "info";
 interface INotificationStore {
   message: string;
   type: TypeNotification;
-  show: (message: string, type?: TypeNotification) => void;
+  show: (message: string, type?: TypeNotification, duration?: number) => void;
 }
 
 export const useNotificationStore = create<INotificationStore>((set) => ({
