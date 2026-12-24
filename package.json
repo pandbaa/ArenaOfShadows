@@ -5,23 +5,34 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:server": "tsx watch server/src/index.ts",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:server": "tsc -p server/tsconfig.json",
+    "start:server": "node dist-server/server/src/index.js",
+    "test:server": "npm run build:server && node --test dist-server/server/test/game-engine.test.js dist-server/server/test/room-manager.test.js"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "clsx": "^2.1.1",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
     "framer-motion": "^14.6.0",
     "lodash": "^4.18.1",
     "lucide-react": "^1.60.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4",
     "tailwindcss": "^4.3.3",
+    "zod": "^4.6.7",
     "zustand": "^5.0.16"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
     "@types/lodash": "^4.17.27",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",
@@ -32,6 +43,7 @@
     "eslint-plugin-react-refresh": "^0.5.6",
     "globals": "^17.12.0",
     "sass": "^1.105.1",
+    "tsx": "^4.23.15",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.69.0",
     "vite": "^8.3.0"
