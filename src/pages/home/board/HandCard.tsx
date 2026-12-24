@@ -2,10 +2,10 @@ import type { ICard } from "../../../types/card.types";
 import cn from "clsx";
 import { motion } from "framer-motion";
 import type { MotionProps } from "framer-motion";
-import { useGameStore } from "../../../store/game/game.store";
+import { useMultiplayerStore } from "../../../store/multiplayer/multiplayer.store";
 
 interface Props {
-  card: ICard;
+  card?: ICard;
   onClick?: () => void;
   isDisabled?: boolean;
   isHided?: boolean;
@@ -21,9 +21,9 @@ export function HandCard({
   index,
   arrayLen,
 }: Props) {
-  const { currentTurn } = useGameStore();
+  const {game} = useMultiplayerStore()
   const isDisabledButton =
-    isDisabled || (currentTurn !== "player" && !isHided);
+    isDisabled || (game?.mySeat!==game?.currentTurn && !isHided);
   const isInteractive = !isHided && !isDisabledButton;
 
   const getStyleRotation = (
@@ -63,8 +63,8 @@ export function HandCard({
         <div className="absolute w-full top-0 left-0 h-full bg-black/60 z-[1]" />
       )}
       <img
-        src={isHided ? "../../../../img/Cards/cardback.png" : card.imageUrl}
-        alt={card.name}
+        src={isHided ? "../../../../img/Cards/cardback.png" : card?.imageUrl}
+        alt={isHided ? "HiddenCard" : card?.name}
       />
     </motion.button>
   );

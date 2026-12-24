@@ -1,20 +1,19 @@
-import type { IGameCard } from "../../../../store/game/game.types";
+import type { ClientCard } from "../../../../../shared/protocol";
 import { BoardCard } from "./BoardCard";
 import cn from 'clsx'
 
 interface Props {
-  deck: IGameCard[];
+  deck: ClientCard[];
   isPlayer: boolean
 }
 
 export function GridBoardCards({ deck, isPlayer }: Props) {
   return (
-    <div className={cn("h-56 px-10 flex justify-center gap-1",{
-      'items-start': isPlayer,
-      'items-end': !isPlayer
+    <div className={cn("absolute left-0 flex h-56 w-full justify-center gap-1 px-10",{
+      'top-1 items-start': isPlayer,
+      'bottom-1 items-end': !isPlayer
     })}>
       {deck
-        .filter((card) => card.isOnBoard)
         .map((card) => (
           <BoardCard key={card.id} card={card} isPlayer={isPlayer}/>
         ))}

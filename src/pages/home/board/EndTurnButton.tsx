@@ -1,19 +1,18 @@
 import { Button } from "../../../components/ui/button/Button";
-import { useGameStore } from "../../../store/game/game.store";
+import { useMultiplayerStore } from "../../../store/multiplayer/multiplayer.store";
 
 export function EndTurnButton() {
-  const { endTurn, currentTurn } = useGameStore();
-  const isOpponentTurn = currentTurn === 'opponent'
+  const { game, endTurn, isActionPending } = useMultiplayerStore();
+  const isOpponentTurn = game?.currentTurn !== game?.mySeat;
 
   return (
     <Button
       variant="primary"
-      onClick={endTurn}
-      //onClick={isOpponentTurn ? ()=>null : endTurn}
+      onClick={isOpponentTurn ? ()=>null : endTurn}
       className="absolute right-2 z-10"
-      //disabled={isOpponentTurn}
+      disabled={isOpponentTurn || isActionPending}
       style={{
-        top: '-40px'
+        top: "-40px",
       }}
     >
       Конец хода

@@ -9,6 +9,7 @@ interface Props {
 }
 
 export function PlayerMana({ currentMana, maxMana, typePlayer }: Props) {
+  
   const isPlayer = typePlayer === 'player'
   return (
     <div className={cn("flex items-center absolute", {

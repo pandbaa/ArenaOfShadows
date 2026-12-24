@@ -3,9 +3,9 @@ import cn from "clsx";
 import { Badge } from "../../../../components/ui/Badge";
 import { MAX_HP } from "../../../../constants/game/core.constants";
 import { useEnemyTarget } from "../board-card/useEnemyTarget";
-import { useGameStore } from "../../../../store/game/game.store";
 import { useSelectAttacker } from "../../../../store/game/select-attacker";
 import { DamageList } from "../../DamageList";
+import { useMultiplayerStore } from "../../../../store/multiplayer/multiplayer.store";
 
 interface Props {
   player: Omit<IHero, "deck">;
@@ -14,40 +14,41 @@ interface Props {
 
 export function PlayerInfo({ player, typePlayer }: Props) {
   const { handleSelectTarget } = useEnemyTarget();
-  const { currentTurn, opponent } = useGameStore();
   const { cardAttackerId } = useSelectAttacker();
+  const {game} = useMultiplayerStore()
 
-  const opponentTaunt = opponent.deck.find(
-    (card) => card.type === "taunt" && card.isOnBoard,
+  const opponentTaunt = game?.opponent.board.find(
+    (card) => card.type === "taunt",
   );
-  const isPlayer = typePlayer === "player";
+
+  const isSelf = typePlayer === "player";
+  const selfIsFirstPlayer = game?.mySeat === "seat1";
+  const isFirstPlayerCharacter = isSelf ? selfIsFirstPlayer : !selfIsFirstPlayer;
 
   return (
     <button
       className={cn("absolute z-20 px-1 border-2 border-transparent", {
-        "bottom-1.5 left-0": isPlayer,
-        "top-3 right-0": !isPlayer,
-        "cursor-pointer": !isPlayer && currentTurn === "player",
+        "bottom-1.5 left-0": isSelf,
+        "top-3 right-0": !isSelf,
+        "cursor-pointer": !isSelf && game?.currentTurn===game?.mySeat,
         "!border-[#C90819] rounded-lg":
-          !isPlayer && cardAttackerId && !opponentTaunt,
+          !isSelf && cardAttackerId && !opponentTaunt,
       })}
-      disabled={isPlayer || currentTurn === "opponent"}
-      onClick={() => (isPlayer ? null : handleSelectTarget(undefined, true))}
+      disabled={isSelf || game?.currentTurn!==game?.mySeat}
+      onClick={() => (isSelf ? null : handleSelectTarget(undefined, true))}
     >
       <img
         width={150}
         className="drop-shadow-[0_0_20px_rgba(255,255,255,0.8)]"
         src={
-          isPlayer
-            ? "../../../../../img/Heroes/Player.png"
-            : "../../../../../img/Heroes/Opponent.png"
+          isFirstPlayerCharacter ? "../../../../../img/Heroes/Player.png" : "../../../../../img/Heroes/Opponent.png"
         }
         alt={typePlayer}
       />
       <div className="absolute left-1/2 -translate-x-1/2 -translate-y-3/4">
         <Badge value={player.health} maxValue={MAX_HP} color="red" />
       </div>
-      <DamageList id={typePlayer} isRight={isPlayer} />
+      <DamageList id={typePlayer} isRight={isSelf} />
     </button>
   );
 }
