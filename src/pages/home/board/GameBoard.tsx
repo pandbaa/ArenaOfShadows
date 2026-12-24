@@ -39,7 +39,11 @@ export function GameBoard() {
             </div>
           </div>
         </div>
-        <GridBoardCards deck={opponent.board} isPlayer={false} />
+        <GridBoardCards
+          deck={opponent.board}
+          defeatedCardIds={opponent.defeatedCardIds}
+          isPlayer={false}
+        />
       </SectionSide>
 
       <div className="absolute top-[50vh] left-0 w-full">
@@ -48,7 +52,11 @@ export function GameBoard() {
       </div>
 
       <SectionSide isPlayer={true}>
-        <GridBoardCards deck={player.board} isPlayer={true} />
+        <GridBoardCards
+          deck={player.board}
+          defeatedCardIds={player.defeatedCardIds}
+          isPlayer={true}
+        />
         <PlayerInfo player={player} typePlayer="player" />
         <PlayerMana
           currentMana={player.mana}

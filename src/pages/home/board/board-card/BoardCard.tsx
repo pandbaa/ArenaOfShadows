@@ -1,11 +1,10 @@
-import { motion } from "framer-motion";
+import { motion, useIsPresent, useReducedMotion } from "framer-motion";
 import cn from "clsx";
 import { useEnemyTarget } from "./useEnemyTarget";
 import { useSelectAttacker } from "../../../../store/game/select-attacker";
 import { DamageList } from "../../DamageList";
 import type { ClientCard } from "../../../../../shared/protocol";
 import { useMultiplayerStore } from "../../../../store/multiplayer/multiplayer.store";
-//import {CardMark} from '../../CardMark'
 import { CardMarkList } from '../../CardMarkList'
 
 interface Props {
@@ -14,6 +13,7 @@ interface Props {
 }
 
 export function BoardCard({ card, isPlayer }: Props) {
+  const isPresent = useIsPresent();
   const { handleSelectTarget } = useEnemyTarget();
   const { setCardAttackerId, cardAttackerId } = useSelectAttacker();
   const {returnCard, game} = useMultiplayerStore()
@@ -49,17 +49,30 @@ export function BoardCard({ card, isPlayer }: Props) {
       })}
       initial={{ scale: 0.9, rotate: -15, y: 100, opacity: 0 }}
       animate={{ scale: 1, rotate: 0, y: 0, opacity: 1 }}
+      variants={{
+        defeated: (defeatedCardIds?: string[]) => {
+          if (!defeatedCardIds?.includes(card.id)) return {};
+
+          return {
+            opacity: 0,
+            scale: 0.65,
+            y: 24,
+            transition: { type: "tween", duration: 0.3, ease: "easeIn" },
+          };
+        },
+      }}
+      exit="defeated"
       transition={{
-        type: "spring" as const,
+        type: "spring",
         stiffness: 150,
-        damping: 20,
-        mass: 2,
+        damping: 20
       }}
       onClick={() => handleClick(card.id)}
+      disabled={!isPresent}
     >
       <img src={card.imageUrl} alt={card.name} />
       <CardMarkList cardId={card.id} count={markCount}/>
       <DamageList id={card.id} isRight />
     </motion.button>
-  );
+  )
 }

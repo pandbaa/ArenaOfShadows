@@ -25,6 +25,7 @@ export interface ClientPlayerView {
   board: ClientCard[];
   deckSize: number;
   discardSize: number;
+  defeatedCardIds?: string[];
 }
 
 export interface ClientOpponentView {
@@ -34,6 +35,7 @@ export interface ClientOpponentView {
   board: ClientCard[];
   deckSize: number;
   discardSize: number;
+  defeatedCardIds?: string[];
 }
 
 export interface ClientGameView {
