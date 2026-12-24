@@ -6,7 +6,7 @@ import path from 'path'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base: '/Stone/',
+  base: '/ArenaOfShadows/',
   /* server: {
     allowedHosts: [
       "g3xczvs2-5173.euw.devtunnels.ms",
