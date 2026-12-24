@@ -70,7 +70,7 @@ export function BoardCard({ card, isPlayer }: Props) {
       onClick={() => handleClick(card.id)}
       disabled={!isPresent}
     >
-      <img src={card.imageUrl} alt={card.name} />
+      <img src={`${import.meta.env.BASE_URL}${card.imageUrl}`} alt={card.name} />
       <CardMarkList cardId={card.id} count={markCount}/>
       <DamageList id={card.id} isRight />
     </motion.button>

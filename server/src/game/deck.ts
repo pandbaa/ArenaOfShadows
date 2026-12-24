@@ -13,7 +13,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     mana: 4,
     health: 4,
     attack: 3,
-    imageUrl: "/img/Cards/1.png",
+    imageUrl: "img/Cards/1.png",
   },
   {
     definitionId: 2,
@@ -21,7 +21,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     mana: 4,
     health: 5,
     attack: 4,
-    imageUrl: "/img/Cards/2.png",
+    imageUrl: "img/Cards/2.png",
   },
   {
     definitionId: 3,
@@ -29,7 +29,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     mana: 3,
     health: 4,
     attack: 3,
-    imageUrl: "/img/Cards/3.png",
+    imageUrl: "img/Cards/3.png",
   },
   {
     definitionId: 4,
@@ -37,7 +37,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     mana: 2,
     health: 2,
     attack: 3,
-    imageUrl: "/img/Cards/4.png",
+    imageUrl: "img/Cards/4.png",
   },
   {
     definitionId: 5,
@@ -45,7 +45,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     mana: 4,
     health: 3,
     attack: 6,
-    imageUrl: "/img/Cards/5.png",
+    imageUrl: "img/Cards/5.png",
   },
   {
     definitionId: 6,
@@ -53,7 +53,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     mana: 5,
     health: 3,
     attack: 7,
-    imageUrl: "/img/Cards/6.png",
+    imageUrl: "img/Cards/6.png",
   },
   {
     definitionId: 7,
@@ -62,7 +62,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     health: 7,
     attack: 5,
     type: "taunt",
-    imageUrl: "/img/Cards/7.png",
+    imageUrl: "img/Cards/7.png",
   },
   {
     definitionId: 8,
@@ -70,7 +70,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     mana: 1,
     health: 2,
     attack: 1,
-    imageUrl: "/img/Cards/8.png",
+    imageUrl: "img/Cards/8.png",
   },
   {
     definitionId: 9,
@@ -78,7 +78,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     mana: 5,
     health: 5,
     attack: 5,
-    imageUrl: "/img/Cards/9.png",
+    imageUrl: "img/Cards/9.png",
   },
   {
     definitionId: 10,
@@ -86,7 +86,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     mana: 1,
     health: 1,
     attack: 1,
-    imageUrl: "/img/Cards/10.png",
+    imageUrl: "img/Cards/10.png",
   },
   {
     definitionId: 11,
@@ -95,7 +95,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     health: 6,
     attack: 4,
     type: "taunt",
-    imageUrl: "/img/Cards/11.png",
+    imageUrl: "img/Cards/11.png",
   },
   {
     definitionId: 12,
@@ -103,7 +103,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     mana: 3,
     health: 3,
     attack: 4,
-    imageUrl: "/img/Cards/12.png",
+    imageUrl: "img/Cards/12.png",
   },
   {
     definitionId: 13,
@@ -111,7 +111,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     mana: 3,
     health: 2,
     attack: 5,
-    imageUrl: "/img/Cards/13.png",
+    imageUrl: "img/Cards/13.png",
   },
   {
     definitionId: 14,
@@ -119,7 +119,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     mana: 2,
     health: 3,
     attack: 2,
-    imageUrl: "/img/Cards/14.png",
+    imageUrl: "img/Cards/14.png",
   },
   {
     definitionId: 15,
@@ -127,7 +127,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     mana: 2,
     health: 2,
     attack: 2,
-    imageUrl: "/img/Cards/15.png",
+    imageUrl: "img/Cards/15.png",
   },
   {
     definitionId: 16,
@@ -136,7 +136,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     health: 6,
     attack: 1,
     type: "taunt",
-    imageUrl: "/img/Cards/16.png",
+    imageUrl: "img/Cards/16.png",
   },
   {
     definitionId: 17,
@@ -144,7 +144,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     mana: 6,
     health: 3,
     attack: 8,
-    imageUrl: "/img/Cards/17.png",
+    imageUrl: "img/Cards/17.png",
   },
   {
     definitionId: 18,
@@ -152,7 +152,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     mana: 5,
     health: 4,
     attack: 6,
-    imageUrl: "/img/Cards/18.png",
+    imageUrl: "img/Cards/18.png",
   },
   {
     definitionId: 19,
@@ -161,7 +161,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     health: 6,
     attack: 3,
     type: "taunt",
-    imageUrl: "/img/Cards/19.png",
+    imageUrl: "img/Cards/19.png",
   },
   {
     definitionId: 20,
@@ -169,7 +169,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     mana: 2,
     health: 3,
     attack: 2,
-    imageUrl: "/img/Cards/20.png",
+    imageUrl: "img/Cards/20.png",
   },
   {
     definitionId: 21,
@@ -178,7 +178,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     health: 5,
     attack: 2,
     type: "taunt",
-    imageUrl: "/img/Cards/21.png",
+    imageUrl: "img/Cards/21.png",
   },
   {
     definitionId: 22,
@@ -186,7 +186,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
     mana: 1,
     health: 1,
     attack: 2,
-    imageUrl: "/img/Cards/22.png",
+    imageUrl: "img/Cards/22.png",
   },
 ];
 
