@@ -12,7 +12,7 @@ const app = express();
 const httpServer = createServer(app);
 const io: GameServer = new Server(httpServer, {
   cors: {
-    origin: config.clientOrigin,
+    origin: [ config.clientOrigin, "https://pandbaa.github.io"],
     methods: ["GET", "POST"],
   },
 });
