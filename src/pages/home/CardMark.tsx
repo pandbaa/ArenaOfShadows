@@ -7,7 +7,7 @@ interface Props {
 export function CardMark({}: Props) {
   return (
     <motion.img
-      src="/img/mark.png"
+      src={`${import.meta.env.BASE_URL}img/mark.png`}
       alt=""
       className="h-6 w-6 drop-shadow-[0_0_8px_rgba(0,0,0,0.8)]"
       initial={{
