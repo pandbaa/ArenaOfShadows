@@ -10,6 +10,7 @@ export type CardZone = "deck" | "hand" | "board" | "discard";
 export interface CardDefinition {
   definitionId: number;
   name: string;
+  nameRu: string;
   mana: number;
   health: number;
   attack: number;

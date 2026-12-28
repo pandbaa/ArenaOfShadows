@@ -18,6 +18,7 @@ function toClientCard(card: ServerGameCard): ClientCard {
     id: card.id,
     definitionId: card.definitionId,
     name: card.name,
+    nameRu: card.nameRu,
     mana: card.mana,
     health: card.health,
     attack: card.attack,

@@ -8,6 +8,7 @@ export interface ClientCard {
   id: string;
   definitionId: number;
   name: string;
+  nameRu: string;
   mana: number;
   health: number;
   maxHealth: number;

@@ -50,7 +50,7 @@ export function HandCard({
   return (
     <motion.button
       className={cn(
-        "h-26 w-18 inline-block -ml-5 will-change-transform relative",
+        "h-26 w-18 inline-block -ml-5 will-change-transform relative rounded",
         {
           "cursor-pointer": isInteractive,
         },
@@ -60,7 +60,7 @@ export function HandCard({
       {...getStyleRotation(index, arrayLen, !isHided)}
     >
       {isDisabledButton && (
-        <div className="absolute w-full top-0 left-0 h-full bg-black/60 z-[1]" />
+        <div className="absolute w-full top-0 left-0 h-full bg-black/60 z-[1] rounded" />
       )}
       <img
         src={isHided ? `${import.meta.env.BASE_URL}img/Cards/cardback.png` : `${import.meta.env.BASE_URL}${card?.imageUrl}`}

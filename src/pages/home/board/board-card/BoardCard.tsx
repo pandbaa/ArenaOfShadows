@@ -5,7 +5,7 @@ import { useSelectAttacker } from "../../../../store/game/select-attacker";
 import { DamageList } from "../../DamageList";
 import type { ClientCard } from "../../../../../shared/protocol";
 import { useMultiplayerStore } from "../../../../store/multiplayer/multiplayer.store";
-import { CardMarkList } from '../../CardMarkList'
+import { BadgeCard } from "../../../../components/ui/BadgeCard";
 
 interface Props {
   card: ClientCard;
@@ -33,18 +33,16 @@ export function BoardCard({ card, isPlayer }: Props) {
   };
 
   const isPlayerSelectAttacker = isPlayer && cardAttackerId === card.id;
-  const markCount = Math.max(0, card.maxHealth - card.health);
-
   return (
     <motion.button
       className={cn("h-34 w-24 shrink-0 shadow-2xl mx-1 relative", {
-        "border-2 cursor-pointer border-[#1D9942]":
+        "border-2 cursor-pointer border-[#1D9942] rounded":
           card.canAttack &&
           !isPlayerSelectAttacker &&
           isPlayer &&
           game?.currentTurn === game?.mySeat,
-        "border-2 border-[#C7C40F]": isPlayerSelectAttacker,
-        "border-2 border-[#C90819]": !isPlayer && cardAttackerId,
+        "border-2 border-[#C7C40F] rounded": isPlayerSelectAttacker,
+        "border-2 border-[#C90819] rounded": !isPlayer && cardAttackerId,
         "cursor-default": game?.currentTurn !== game?.mySeat,
       })}
       initial={{ scale: 0.9, rotate: -15, y: 100, opacity: 0 }}
@@ -70,8 +68,12 @@ export function BoardCard({ card, isPlayer }: Props) {
       onClick={() => handleClick(card.id)}
       disabled={!isPresent}
     >
-      <img src={`${import.meta.env.BASE_URL}${card.imageUrl}`} alt={card.name} />
-      <CardMarkList cardId={card.id} count={markCount}/>
+      <img
+        className="h-full w-full"
+        src={`${import.meta.env.BASE_URL}${card.imageUrl}`}
+        alt={card.name}
+      />
+      <BadgeCard card={card} />
       <DamageList id={card.id} isRight />
     </motion.button>
   )
