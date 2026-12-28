@@ -1,18 +1,26 @@
 import cors from "cors";
-import express, { type NextFunction, type Request, type Response } from "express";
+import express, {
+  type NextFunction,
+  type Request,
+  type Response,
+} from "express";
 import { createServer } from "node:http";
 import { Server } from "socket.io";
 import { config } from "./config.js";
 import { RoomManager } from "./rooms/room-manager.js";
 import { registerGameHandlers } from "./socket/game.handlers.js";
-import { handleDisconnect, registerRoomHandlers } from "./socket/room.handlers.js";
+import {
+  handleDisconnect,
+  registerRoomHandlers,
+} from "./socket/room.handlers.js";
 import type { GameServer } from "./socket/socket.types.js";
 
 const app = express();
 const httpServer = createServer(app);
 const io: GameServer = new Server(httpServer, {
   cors: {
-    origin: [ config.clientOrigin, "https://pandbaa.github.io"],
+    origin: [config.clientOrigin, "https://pandbaa.github.io", "http://localhost:5173",
+  "http://127.0.0.1:5173"],
     methods: ["GET", "POST"],
   },
 });
@@ -26,13 +34,20 @@ app.get("/health", (_request, response) => {
   response.json({ status: "ok", timestamp: Date.now() });
 });
 
-app.use((error: unknown, _request: Request, response: Response, next: NextFunction) => {
-  void next;
-  console.error("Ошибка HTTP-запроса", error);
-  response.status(500).json({
-    error: { code: "INTERNAL_ERROR", message: "Внутренняя ошибка сервера" },
-  });
-});
+app.use(
+  (
+    error: unknown,
+    _request: Request,
+    response: Response,
+    next: NextFunction,
+  ) => {
+    void next;
+    console.error("Ошибка HTTP-запроса", error);
+    response.status(500).json({
+      error: { code: "INTERNAL_ERROR", message: "Внутренняя ошибка сервера" },
+    });
+  },
+);
 
 io.on("connection", (socket) => {
   console.info(`Подключился клиент ${socket.id}`);
