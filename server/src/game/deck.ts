@@ -10,7 +10,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 1,
     name: "Depthling",
-    nameRu: "Глубинный отпрыск", 
+    nameRu: "Отпрыск", 
     mana: 4,
     health: 4,
     attack: 3,
@@ -19,7 +19,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 2,
     name: "Jarl",
-    nameRu: "Яростный ярл", 
+    nameRu: "Ярл", 
     mana: 4,
     health: 5,
     attack: 4,
@@ -28,7 +28,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 3,
     name: "Mirefang",
-    nameRu: "Топяной охотник", 
+    nameRu: "Охотник", 
     mana: 3,
     health: 4,
     attack: 3,
@@ -37,7 +37,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 4,
     name: "Warden",
-    nameRu: "Стражник пустошей", 
+    nameRu: "Надзиратель", 
     mana: 2,
     health: 2,
     attack: 3,
@@ -46,7 +46,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 5,
     name: "Dryad",
-    nameRu: "Древесная дева", 
+    nameRu: "Дриада", 
     mana: 4,
     health: 3,
     attack: 6,
@@ -55,7 +55,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 6,
     name: "Enchantress",
-    nameRu: "Лесная чародейка", 
+    nameRu: "Чародейка", 
     mana: 5,
     health: 3,
     attack: 7,
@@ -64,7 +64,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 7,
     name: "Sylph",
-    nameRu: "Древесная сильфида", 
+    nameRu: "Сильфида", 
     mana: 6,
     health: 7,
     attack: 5,
@@ -83,7 +83,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 9,
     name: "Lich",
-    nameRu: "Король Лич", 
+    nameRu: "Лич", 
     mana: 5,
     health: 5,
     attack: 5,
@@ -92,7 +92,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 10,
     name: "Alchemist",
-    nameRu: "Травник-алхимик", 
+    nameRu: "Алхимик", 
     mana: 1,
     health: 1,
     attack: 1,
@@ -101,7 +101,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 11,
     name: "Brawler",
-    nameRu: "Хмельной снеговик", 
+    nameRu: "Крушитель", 
     mana: 5,
     health: 6,
     attack: 4,
@@ -111,7 +111,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 12,
     name: "Morrigan",
-    nameRu: "Прекрасная Морриган", 
+    nameRu: "Морриган", 
     mana: 3,
     health: 3,
     attack: 4,
@@ -120,7 +120,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 13,
     name: "Behemoth",
-    nameRu: "Пустынный ящер", 
+    nameRu: "Ящер", 
     mana: 3,
     health: 2,
     attack: 5,
@@ -129,7 +129,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 14,
     name: "Assassin",
-    nameRu: "Ночной клинок", 
+    nameRu: "Убийца", 
     mana: 2,
     health: 3,
     attack: 2,
@@ -138,7 +138,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 15,
     name: "Tortoise",
-    nameRu: "Панцирный гигант", 
+    nameRu: "Черепаха", 
     mana: 2,
     health: 2,
     attack: 2,
@@ -147,7 +147,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 16,
     name: "Temptress",
-    nameRu: "Змеиная искусительница", 
+    nameRu: "Искусительница", 
     mana: 3,
     health: 6,
     attack: 1,
@@ -157,7 +157,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 17,
     name: "Brute",
-    nameRu: "Горный громила", 
+    nameRu: "Громила", 
     mana: 6,
     health: 3,
     attack: 8,
@@ -166,7 +166,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 18,
     name: "Sage",
-    nameRu: "Магистр зари", 
+    nameRu: "Старец", 
     mana: 5,
     health: 4,
     attack: 6,
@@ -175,7 +175,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 19,
     name: "Treant",
-    nameRu: "Древень-странник", 
+    nameRu: "Древень", 
     mana: 4,
     health: 6,
     attack: 3,
@@ -185,7 +185,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 20,
     name: "Warboss",
-    nameRu: "Орочий вожак", 
+    nameRu: "Орк", 
     mana: 2,
     health: 3,
     attack: 2,
@@ -194,7 +194,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 21,
     name: "Weaver",
-    nameRu: "Ткач судеб", 
+    nameRu: "Ткач мира", 
     mana: 3,
     health: 5,
     attack: 2,
@@ -204,7 +204,7 @@ export const CARD_DEFINITIONS: CardDefinition[] = [
   {
     definitionId: 22,
     name: "Cerberus",
-    nameRu: "Призрачный цербер", 
+    nameRu: "Цербер", 
     mana: 1,
     health: 1,
     attack: 2,
