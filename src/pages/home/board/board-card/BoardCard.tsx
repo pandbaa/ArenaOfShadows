@@ -41,8 +41,8 @@ export function BoardCard({ card, isPlayer }: Props) {
           !isPlayerSelectAttacker &&
           isPlayer &&
           game?.currentTurn === game?.mySeat,
-        "border-2 border-[#C7C40F] rounded": isPlayerSelectAttacker,
-        "border-2 border-[#C90819] rounded": !isPlayer && cardAttackerId,
+        "border-2 border-[#C7C40F] rounded": isPlayerSelectAttacker && game?.currentTurn === game?.mySeat,
+        "border-2 border-[#C90819] rounded": !isPlayer && cardAttackerId && game?.currentTurn === game?.mySeat,
         "cursor-default": game?.currentTurn !== game?.mySeat,
       })}
       initial={{ scale: 0.9, rotate: -15, y: 100, opacity: 0 }}
