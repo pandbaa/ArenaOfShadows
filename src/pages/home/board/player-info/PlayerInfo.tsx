@@ -31,8 +31,8 @@ export function PlayerInfo({ player, typePlayer }: Props) {
         "bottom-1.5 left-0": isSelf,
         "top-3 right-0": !isSelf,
         "cursor-pointer": !isSelf && game?.currentTurn===game?.mySeat,
-        "!border-[#C90819] rounded-lg":
-          !isSelf && cardAttackerId && !opponentTaunt,
+        "!border-[#C90819] rounded":
+          !isSelf && cardAttackerId && !opponentTaunt && game?.currentTurn===game?.mySeat,
       })}
       disabled={isSelf || game?.currentTurn!==game?.mySeat}
       onClick={() => (isSelf ? null : handleSelectTarget(undefined, true))}
