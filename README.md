@@ -1,75 +1,68 @@
-# React + TypeScript + Vite
+# Arena of Shadows — Арена забытых теней
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Браузерная пошаговая карточная игра для двух игроков. У каждого героя 25 очков здоровья. Чтобы победить, призывайте существ и атакуйте героя соперника, пока его здоровье не опустится до нуля.
 
-Currently, two official plugins are available:
+**[Посмотреть демоверсию на Яндекс Диске](https://disk.yandex.ru/i/MdjA_BJSO3--8Q)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Как начать партию
 
-## React Compiler
+1. Введите своё имя и нажмите **«Создать игру»**.
+2. Скопируйте код комнаты и отправьте его сопернику.
+3. Соперник вводит своё имя и код комнаты, затем нажимает **«Присоединиться»**. Когда оба игрока окажутся в комнате, начнётся партия.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Как проходит ход
 
-## Expanding the ESLint configuration
+- В начале хода вы получаете ману и добираете карты из колоды. Максимальный запас маны — 6 единиц.
+- Тратьте ману на призыв существ. На вашей стороне поля помещается до 6 карт.
+- Существа могут атаковать со следующего вашего хода. До конца хода, в котором вы призвали существо, его можно вернуть в руку и получить потраченную ману обратно.
+- Каждое готовое к бою существо может атаковать один раз за ход. При атаке урон получает только цель.
+- Пока у соперника на поле есть хотя бы одно существо со свойством **«Щит»**, его герой защищён от прямых атак.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Подробные правила и расшифровку цветовых подсказок можно открыть кнопкой **«Правила»** на стартовом экране.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Запуск на своём компьютере
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Понадобятся Node.js 24 и npm. В корневой папке проекта установите зависимости и запустите клиент.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Откройте [игру в браузере](http://127.0.0.1:5173/ArenaOfShadows/). По умолчанию клиент подключается к игровому серверу на Render, поэтому для партии нужен доступ к интернету.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Локальный игровой сервер
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Чтобы провести партию на своём компьютере, запустите сервер во втором терминале из корня проекта.
 
+```bash
+npm run dev:server
 ```
+
+В файле [src/socket/socket.ts](src/socket/socket.ts) замените активную строку с адресом сервера на следующую.
+
+```ts
+const serverUrl = "http://127.0.0.1:3000"
+```
+
+Обновите страницу игры. Для проверки откройте её в двух разных профилях браузера и подключитесь к одной комнате. Состояние сервера можно проверить по адресу [http://127.0.0.1:3000/health](http://127.0.0.1:3000/health).
+
+## Структура проекта
+
+| Каталог | Назначение |
+| --- | --- |
+| [src/](src/) | Интерфейс на React и TypeScript, состояние игры в Zustand, стили Tailwind CSS |
+| [server/src/game/](server/src/game/) | Колода, проверка ходов, расчёт урона и определение победителя |
+| [server/src/rooms/](server/src/rooms/) | Создание комнат и повторное подключение игроков |
+| [server/src/socket/](server/src/socket/) | Обработка событий Socket.IO на сервере Node.js с Express |
+| [shared/](shared/) | Общие типы TypeScript для обмена данными между клиентом и сервером |
+
+## Проверка и сборка
+
+| Команда | Действие |
+| --- | --- |
+| `npm run test:server` | Собрать сервер и запустить тесты игровой логики и комнат |
+| `npm run lint` | Проверить код с помощью ESLint |
+| `npm run build` | Собрать клиент в `dist/` |
+| `npm run build:server` | Собрать сервер в `dist-server/` |
+| `npm run start:server` | Запустить собранный сервер |
